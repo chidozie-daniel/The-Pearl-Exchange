@@ -1,0 +1,36 @@
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Dynamic Division Routing
+RewriteRule ^(capital|knowledge|enterprise|digital|impact)$ division.php?slug=$1 [L,QSA]
+
+# Specific Clean URLs
+RewriteRule ^admin$ admin.php [L,QSA]
+RewriteRule ^governance$ governance.php [L,QSA]
+RewriteRule ^prospectus$ prospectus.php [L,QSA]
+RewriteRule ^prospectus-action$ prospectus-action.php [L,QSA]
+RewriteRule ^skillswap$ skillswap.php [L,QSA]
+RewriteRule ^profile$ profile.php [L,QSA]
+RewriteRule ^submit$ submit.php [L,QSA]
+RewriteRule ^register-action$ register-action.php [L,QSA]
+RewriteRule ^submit-action$ submit-action.php [L,QSA]
+RewriteRule ^admin-action$ admin-action.php [L,QSA]
+RewriteRule ^founder$ founder.php [L,QSA]
+
+# Internal mapping: /page -> /page.php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L]
+
+# External redirect: /page.php -> /page
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /(.+)\.php\ HTTP/ [NC]
+RewriteRule ^(.+)\.php$ $1 [R=301,L]
